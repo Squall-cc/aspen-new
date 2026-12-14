@@ -19,7 +19,7 @@
         <div class="TabTab">
             <button onclick={
         () => {
-          tab.goTo()
+            tab.goTo()
         }
         }>
                 {tab.name}
@@ -28,9 +28,9 @@
         </div>
     {/each}
     <button onclick={
-  () => {
+() => {
     tabs.push(new Tab("new tab"));
-  }
-  }>new tab
+}
+}>new tab
     </button>
 </div>
