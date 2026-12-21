@@ -33,6 +33,7 @@ class TabHistory {
 class Tab {
     public currentURL: ScramURL = new ScramURL(new URL("aspen://home"));
     public history: TabHistory = new TabHistory();
+    private errorString: any;
     constructor() {
     }
     public navigate(thisURL: ScramURL) {
@@ -40,7 +41,7 @@ class Tab {
             this.currentURL = thisURL;
             this.history.addHistory(new TabHistoryItem(thisURL));
         } else {
-            this.history.addHistory(new TabHistoryItem(new ScramURL(new URL(`aspen://error/${errorString}`))));
+            this.history.addHistory(new TabHistoryItem(new ScramURL(new URL(`aspen://error/${(this.errorString)}`))));
         }
 
     }
