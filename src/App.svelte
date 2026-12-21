@@ -1,27 +1,31 @@
 <script lang="ts">
-    import {ScramURL, Tab} from "./scramMgt";
-
+    import { Tab } from "./scramMgt";
     import { solid } from './solid.svelte';
     import tabComponent from './solid/Tab';
+    import ProxiedFrame from './ProxiedFrame.svelte';
 
     let tabs: Tab[] = $state([]);
-    let active = $state(tabs[0]);
+    let active: Tab | undefined = $state();
 
+    function newTab() {
+        tabs.push(new Tab());
+        active = tabs[tabs.length - 1];
+    }
 </script>
 
-<div style="display: flex; flex-direction: row;" id="TabBar">
+<div id="TabBar">
     {#each tabs as tab}
-        <div {@attach solid(tabComponent, () => ({ tab }))}></div>
+        <div onclick={() => active = tab} {@attach solid(tabComponent, () => ({ tab }))}></div>
     {/each}
-    <button onclick={
-() => {
-    tabs.push(new Tab());
-}
-}>new tab
-    </button>
+    <button onclick={newTab}>new tab</button>
 </div>
-<div id="Content">
 
-<h1>flexbox test 1</h1>
-<h1>flexbox test 2</h1>
+<div class="Content">
+    {#each tabs as tab}
+        <ProxiedFrame
+                url={tab.currentURL.sjURL.toString()}
+                thisTab={tab}
+                active={tab === active}
+        />
+    {/each}
 </div>

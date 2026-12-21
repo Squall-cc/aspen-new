@@ -1,16 +1,23 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { Tab, getActive } from "./scramMgt";
+    import { ulid } from "ulid";
 
-    let { url } = $props();
-    let el: HTMLElement | undefined = $state();
-    let thisTab: Tab | undefined;
+    let { url, thisTab, active } = $props();   // active is now a prop
 
     onMount(() => {
-        thisTab = new Tab(el!);
         thisTab.navigate(url);
     });
 </script>
 
-<!-- proxied frame -->
-<div bind:this={el}></div>
+<div class="frame" class:active>
+    <iframe src={url} title={ulid() //im unblocking it rn
+     }>
+
+    </iframe>
+</div>
+
+<style>
+    .frame { grid-area: 1 / 1; visibility: hidden; }
+    .frame.active { visibility: visible; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style>
