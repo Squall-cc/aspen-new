@@ -20,6 +20,8 @@
 }>new tab
     </button>
 </div>
+<div id="Content">
 
 <h1>flexbox test 1</h1>
 <h1>flexbox test 2</h1>
+</div>
