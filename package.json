@@ -10,6 +10,7 @@
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.0-next.35",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.6",
@@ -22,7 +23,8 @@
     "@mercuryworkshop/libcurl-transport": "^2.0.6",
     "@mercuryworkshop/scramjet-controller": "^0.1.0",
     "@mercuryworkshop/scramjet-utils": "^0.1.0",
-    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.0-rc.23",
+    "solid-js": "^2.0.0-rc.23",
     "ulid": "^3.0.2"
   }
 }

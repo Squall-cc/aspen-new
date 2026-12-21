@@ -7,7 +7,6 @@ export default defineConfig({
   plugins: [
     svelte(),
     solid({
-      // Optional: restrict Solid to a specific folder to keep compilation fast
       include: ['src/solid/**/*'],
     }),
   ],

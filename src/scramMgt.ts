@@ -1,5 +1,3 @@
-import {ulid} from "ulid";
-
 class ScramURL {
     public sjURL: URL;
 
@@ -35,7 +33,8 @@ class TabHistory {
 class Tab {
     public currentURL: ScramURL = new ScramURL(new URL("aspen://home"));
     public history: TabHistory = new TabHistory();
-
+    constructor() {
+    }
     public navigate(thisURL: ScramURL) {
         if (true) {// if the thing navigates suffessfuckky
             this.currentURL = thisURL;

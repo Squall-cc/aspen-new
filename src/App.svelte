@@ -1,36 +1,25 @@
 <script lang="ts">
-    class Tab {
-        name: string;
+    import {ScramURL, Tab} from "./scramMgt";
 
-        constructor(name: string) {
-            this.name = name;
-        }
+    import { solid } from './solid.svelte';
+    import tabComponent from './solid/Tab';
 
-        goTo() {
-            alert(`tab ${this.name}`)
-        }
-    }
+    let tabs: Tab[] = $state([]);
+    let active = $state(tabs[0]);
 
-    let tabs = $state([new Tab("1"), new Tab("2"), new Tab("3")]);
 </script>
 
 <div style="display: flex; flex-direction: row;" id="TabBar">
     {#each tabs as tab}
-        <div class="TabTab">
-            <button onclick={
-        () => {
-            tab.goTo()
-        }
-        }>
-                {tab.name}
-            </button>
-            <button onclick={() => tabs.splice(tabs.indexOf(tab), 1)}>x</button>
-        </div>
+        <div {@attach solid(tabComponent, () => ({ tab }))}></div>
     {/each}
     <button onclick={
 () => {
-    tabs.push(new Tab("new tab"));
+    tabs.push(new Tab());
 }
 }>new tab
     </button>
 </div>
+
+<h1>flexbox test 1</h1>
+<h1>flexbox test 2</h1>

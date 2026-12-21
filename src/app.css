@@ -1,3 +1,18 @@
 .TabTab {
   background-color: blue;
 }
+.TabBar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between; /* Pushes logo left, links right */
+  align-items: center;            /* Vertically centers items */
+
+  height: 60px;
+  padding: 0 24px;
+  background-color: #1e1e24;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
