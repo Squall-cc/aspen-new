@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Tab } from "./scramMgt";
+    import { Tab } from "./scramMgt.svelte";
     import { solid } from './solid.svelte';
     import tabComponent from './solid/Tab';
     import ProxiedFrame from './ProxiedFrame.svelte';
