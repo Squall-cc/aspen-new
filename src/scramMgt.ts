@@ -1,58 +1,40 @@
 class ScramURL {
-    public sjURL: URL;
-
-    constructor(thisURL: URL) {
-        this.sjURL = thisURL;
-    }
+    constructor(public sjURL: URL) {}
 }
 
 class TabHistoryItem {
-    public sURL: ScramURL;
-    constructor(public thisURL: ScramURL) {
-        this.sURL = thisURL;
-    }
-    public getURL() {
-        return this.sURL;
+    constructor(public url: ScramURL) {}
+
+    getURL() {
+        return this.url;
     }
 }
 
 class TabHistory {
-    private sHistory: TabHistoryItem[] = [];
-    constructor() {
+    private items: TabHistoryItem[] = [];
+
+    add(item: TabHistoryItem) {
+        this.items.push(item);
     }
 
-    public addHistory(thisHistory: TabHistoryItem) {
-        this.sHistory.push(thisHistory)
-    }
-
-    public getHistory() {
-        return this.sHistory;
+    getAll() {
+        return this.items;
     }
 }
 
 class Tab {
-    public currentURL: ScramURL = new ScramURL(new URL("aspen://home"));
-    public history: TabHistory = new TabHistory();
-    private errorString: any;
-    constructor() {
-    }
-    public navigate(thisURL: ScramURL) {
-        if (true) {// if the thing navigates suffessfuckky
-            this.currentURL = thisURL;
-            this.history.addHistory(new TabHistoryItem(thisURL));
-        } else {
-            this.history.addHistory(new TabHistoryItem(new ScramURL(new URL(`aspen://error/${(this.errorString)}`))));
-        }
+    currentURL: ScramURL = $state.raw(new ScramURL(new URL("aspen://home")));
+    history = new TabHistory();
 
+    constructor(url?: ScramURL) {
+        if (url) this.currentURL = url;
+        this.history.add(new TabHistoryItem(this.currentURL));
+    }
+
+    navigate(url: ScramURL) {
+        this.currentURL = url;
+        this.history.add(new TabHistoryItem(url));
     }
 }
 
-let active:boolean = false;
-export function setActive(myactive: boolean) {
-    active = myactive;
-}
-export function getActive() {
-    return active;
-}
-
-export {ScramURL, TabHistory, Tab, TabHistoryItem}
+export { ScramURL, TabHistoryItem, TabHistory, Tab };
