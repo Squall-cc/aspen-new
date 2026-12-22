@@ -1,4 +1,4 @@
-import { createStore } from 'solid-js';
+import { createSignal } from 'solid-js';
 import { render, createComponent } from '@solidjs/web';
 import { untrack } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
@@ -8,18 +8,22 @@ export function solid<P extends Record<string, any>>(
     props: () => P = () => ({}) as P
 ): Attachment {
     return (node) => {
-        const [store, setStore] = untrack(() => createStore<Record<string, any>>({ ...props() }));
+        // signal instead of createStore: stores wrap class instances in a proxy, which breaks #private fields ($state in classes)
+        const [current, setCurrent] = untrack(() => createSignal<P>({ ...props() }));
+        const reactiveProps = new Proxy({} as P, {
+            get: (_, key) => (current() as any)[key],
+            has: (_, key) => key in current(),
+            ownKeys: () => Reflect.ownKeys(current()),
+            getOwnPropertyDescriptor: (_, key) => ({ enumerable: true, configurable: true, value: (current() as any)[key] }),
+        });
         const dispose = untrack(() =>
-            render(() => createComponent(Component, store as P), node)
+            render(() => createComponent(Component, reactiveProps), node)
         );
 
         // svelte to solid, update props no remount
         $effect(() => {
             const next = { ...props() };
-            setStore((draft) => {
-                for (const key in draft) if (!(key in next)) delete draft[key];
-                Object.assign(draft, next);
-            });
+            setCurrent(() => next);
         });
 
         return dispose;
