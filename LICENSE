@@ -1,0 +1,146 @@
+SQUALL.CC SOURCE-AVAILABLE LICENSE, VERSION 3.1
+Copyright (c) 2026 Squall.cc. All rights reserved.
+
+This is not an open-source license. By accessing the Software, You agree to
+it. If You do not agree, do not access the Software.
+
+1. Definitions
+"Squall.cc" means the Squall.cc entity that owns the Software. "Software"
+means all or any part of the source code, object code, documentation,
+designs, and other materials of the Aspen service made available with this
+license. "You" means any person or entity accessing the Software.
+"Modification" means any change to, addition to, or derivative work of the
+Software. "Fork" means a copy of the Software that carries or is intended to
+carry Modifications.
+
+2. Limited Permission
+Subject to this license, You may, for non-commercial purposes only:
+(a) view, download, clone, and copy the Software;
+(b) Fork it and make Modifications;
+(c) build, run, deploy, and host it and Your Forks, including as a public or
+    networked service; and
+(d) distribute the Software and Your Forks free of charge, subject to the
+    following condition:
+    every copy is distributed under this exact license, unaltered, with no
+    additional or different terms.
+
+Every copy, Fork, and hosted instance must meet all of these conditions:
+    (i) this license is included or prominently linked, unaltered;
+    (ii) all copyright, license, proprietary, and attribution notices are
+        kept, including all attribution to Squall.cc in the original code;
+    (iii) Squall.cc is clearly credited as the original author and owner, including
+        visibly to users of any hosted instance, in a way that does not imply Your ownership of the Software or
+        Squall.cc's endorsement, and does not impair Squall.cc's ownership;
+    (iv) Modifications are clearly marked as such; and
+    (v) You do not claim the Software as Your own or rebrand it. You may not remove or replace the
+        Squall.cc or Aspen names, logos, or branding, or present the Software
+        or a Fork as a different or independent product.
+
+This permission is limited, non-exclusive, non-transferable, and revocable by
+Squall.cc at any time for any reason. Revocation takes effect when Squall.cc
+sends You notice or posts notice where it makes the Software available. All
+rights not expressly granted are reserved.
+
+3. Restrictions
+Except as permitted in Section 2 or 5 or by applicable law, You may not, and
+may not allow or assist any person or automated agent to:
+(a) copy, download, clone, mirror, publish, or distribute the Software;
+(b) execute, compile, build, deploy, or host it;
+(c) modify, translate, port, or create derivative works from it;
+(d) incorporate it into any other product, service, or software;
+(e) sell, sublicense, lease, or otherwise commercially exploit it, or
+    transfer access to it under any other terms;
+(f) scrape, index, or collect it by automated means;
+(g) use it to train, fine-tune, evaluate, or ground any AI or machine
+    learning system, include it in a dataset or retrieval index, or submit
+    it as input to such a system;
+(h) capture, transcribe, or reproduce it, including by screenshot, recording,
+    or manual retyping;
+(i) reverse engineer it, or copy or adapt its code, designs, or structure,
+    sequence, and organization into any product or service;
+(j) circumvent any access control or technical protection; or
+(k) remove or alter any copyright, license, or proprietary notice.
+
+Squall.cc expressly reserves all rights in the Software against text and data
+mining and AI training.
+
+Security reporting exception. Notwithstanding Sections 3(a) and 3(h), You may
+quote, screenshot, or otherwise reproduce limited portions of the Software,
+only as reasonably necessary to report a suspected security vulnerability
+privately to [security@squall.cc], and may send those portions to that
+address. This exception permits no other disclosure or use and does not
+authorize circumventing any access control.
+
+4. Ownership and Modifications
+Squall.cc and its licensors retain all right, title, and interest in the
+Software. No rights are granted by implication, estoppel, or otherwise,
+including under any patent or trademark. The Software remains the
+property of Squall.cc and its licensors wherever it appears, including in
+Forks.
+
+(a) Source Availability. If You distribute or host a Modification, You must,
+    from the time You first do so, make its complete source code publicly
+    available, free of charge, under this exact license, and keep it
+    available for as long as You distribute or host it. A hosted instance
+    must prominently link to that source code. You are not required to send
+    Modifications to Squall.cc.
+(b) Grant to Squall.cc. You grant Squall.cc a perpetual, irrevocable,
+    worldwide, royalty-free, fully paid, transferable, and sublicensable
+    license, including under Your patents that cover Your Modifications, to
+    use, copy, modify, distribute, sell, relicense, and otherwise exploit Your
+    Modifications and Forks for any purpose, under any terms, without notice,
+    credit, or payment to You.
+(c) Control of Forks. Squall.cc may at any time require You to change, take
+    down, or delete a Fork, and You must do so promptly.
+(d) Your Authority. You represent that You have the right to grant the rights
+    in this Section for every Modification You make.
+
+5. Third Parties and Platforms
+Third-party components remain under their own licenses. This license does
+not limit rights a hosting platform's terms require Squall.cc to grant, but
+grants nothing beyond them.
+
+6. Termination
+This permission ends automatically if You breach this license, and ends upon
+revocation under Section 2. You must then stop using the Software and destroy all copies and Forks You
+hold. The rights granted to Squall.cc in
+Section 4(b) continue. Sections 1 and 3
+through 11 survive.
+
+7. Enforcement
+Breach may cause irreparable harm for which money is not enough. Squall.cc
+may seek injunctive relief in addition to any other remedy. To the extent the
+law allows, You agree that no bond, or only a nominal bond, should be
+required. If Squall.cc prevails in an action
+to enforce this license, You must pay its reasonable attorneys' fees and
+costs.
+
+8. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE, TITLE, AND NONINFRINGEMENT.
+
+9. Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, SQUALL.CC IS NOT LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR OTHER DAMAGES,
+HOWEVER CAUSED AND ON ANY THEORY, ARISING FROM THIS LICENSE, THE SOFTWARE,
+OR ITS USE OR INABILITY TO USE IT. IF THIS EXCLUSION IS UNENFORCEABLE,
+SQUALL.CC'S TOTAL LIABILITY IS LIMITED TO US $100.
+
+10. General
+New York law governs, without regard to conflict-of-law rules. State and
+federal courts in New York have exclusive jurisdiction over disputes arising
+from this license, and You consent to it, but Squall.cc may seek equitable
+relief in any court with jurisdiction. An unenforceable provision will be
+limited as little as necessary and the rest remains in effect. Failure to
+enforce a provision does not waive it.
+
+This license is the entire agreement between You and Squall.cc about its
+subject and supersedes all prior or contemporaneous understandings about it.
+It does not supersede a separate written agreement signed by Squall.cc.
+
+TO THE EXTENT PERMITTED BY LAW, YOU AND SQUALL.CC EACH WAIVE THE RIGHT TO A
+TRIAL BY JURY IN ANY DISPUTE ARISING FROM THIS LICENSE OR THE SOFTWARE.
+
+11. Permissions
+Any other use requires prior written permission from: licensing@squall.cc
