@@ -1,9 +1,15 @@
 class ScramURL {
-    constructor(public sjURL: URL) {}
+    sjURL: URL;
+    constructor(sjURL: URL) {
+        this.sjURL = sjURL;
+    }
 }
 
 class TabHistoryItem {
-    constructor(public url: ScramURL) {}
+    url: ScramURL;
+    constructor(url: ScramURL) {
+        this.url = url;
+    }
 
     getURL() {
         return this.url;

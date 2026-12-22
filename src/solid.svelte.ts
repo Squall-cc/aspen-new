@@ -9,7 +9,7 @@ export function solid<P extends Record<string, any>>(
 ): Attachment {
     return (node) => {
         // signal instead of createStore: stores wrap class instances in a proxy, which breaks #private fields ($state in classes)
-        const [current, setCurrent] = untrack(() => createSignal<P>({ ...props() }));
+        const [current, setCurrent] = untrack(() => createSignal<P>(() => ({ ...props() })));
         const reactiveProps = new Proxy({} as P, {
             get: (_, key) => (current() as any)[key],
             has: (_, key) => key in current(),

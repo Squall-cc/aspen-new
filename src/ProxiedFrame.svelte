@@ -1,15 +1,19 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import { ulid } from "ulid";
+    import { ScramURL } from "./scramMgt.svelte";
 
     let { url, thisTab, active } = $props();   // active is now a prop
 
     onMount(() => {
-        thisTab.navigate(url);
+        thisTab.navigate(new ScramURL(new URL(url)));
     });
 </script>
 
 <div class="frame" class:active>
+    {#if url === "aspen://home" }
+        <p>hi this is le homepage</p>
+    {/if}
     <iframe src={url} title={ulid() //im unblocking it rn
      }>
 

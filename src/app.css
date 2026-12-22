@@ -7,6 +7,10 @@
   z-index: 1000;
 
   display: flex;
+  /* googoogaga is making ts foss so yk
+    this is uhh either pasted from google search assist
+    or some website idk
+  */
   justify-content: space-between; /* Pushes logo left, links right */
   align-items: center;            /* Vertically centers items */
 
@@ -18,23 +22,11 @@
 }
 
 
-#Content {
+.Content {
   flex: 1;
   min-height: 0;
   display: grid;
   grid-template: 100% / 100%;
-}
-
-#Content iframe {
-  grid-area: 1 / 1; /*stacking */
-  width: 100%;
-  height: 100%;
-  border: 0;
-  visibility: hidden;
-}
-
-#Content iframe.active {
-  visibility: visible;
 }
 
 body {
