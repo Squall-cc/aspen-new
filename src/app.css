@@ -11,8 +11,8 @@
     this is uhh either pasted from google search assist
     or some website idk
   */
-  justify-content: space-between; /* Pushes logo left, links right */
-  align-items: center;            /* Vertically centers items */
+  justify-content: space-between;
+  align-items: center;
 
   height: 60px;
   padding: 0 24px;

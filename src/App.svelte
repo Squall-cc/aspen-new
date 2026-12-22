@@ -23,7 +23,6 @@
 <div class="Content">
     {#each tabs as tab}
         <ProxiedFrame
-                url={tab.currentURL.sjURL.toString()}
                 thisTab={tab}
                 active={tab === active}
         />
