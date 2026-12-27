@@ -1,2 +1,2 @@
 minimumReleaseAgeExclude:
-  - dynamo-proxy@0.3.1
+  - dynamo-proxy@0.3.1 || 0.6.0

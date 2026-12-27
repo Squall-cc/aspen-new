@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // this is vibecoded but:
-// vibecoding is oke (imo) when you keep it away from ur code
+// vibecoding is mantainable (imo) when you keep it away from ur code
 // and dynamo is vibecoded anyways and lowk fucked
 // heres the vibeslop:
 
