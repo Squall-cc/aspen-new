@@ -5,24 +5,31 @@
 
     function handleEnter(event: any) {
         event.preventDefault();
-        thisTab.navigate(text);
+        thisTab.go(text);
     }
 </script>
 
 <!-- svelte-ignore class_directive_deprecated -->
 <div class="frame" class:active {@attach (el) => mountFrame(el, thisTab)}>
     {#if thisTab.currentURL.internal}
-        <p>hi this is le homepage</p>
-
-
-        <form onsubmit={handleEnter}>
-            <input type="text" bind:value={text} placeholder="Press Enter..." />
-        </form>
+        <div class="parent">
+            <div id="cardo">
+                <form onsubmit={handleEnter}>
+                    <input type="text" bind:value={text} placeholder="Press Enter..." />
+                </form>
+            </div>
+        </div>
 
     {/if}
 </div>
 
 <style>
+    .parent {
+        display: grid;
+        place-items: center;
+        height: 100vh;
+    }
+
     .frame {
         grid-area: 1 / 1; visibility: hidden;
     }

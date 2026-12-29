@@ -117,6 +117,11 @@ function mountFrame(host: HTMLElement, tab: Tab) {
 
     const sync = () => {
         const url = tab.currentURL;
+        if (!(url instanceof ScramURL)) {
+            console.error("Tab currentURL is not a ScramURL:", url);
+            return;
+        }
+
         iframe.hidden = url.internal;
         if (frame && !url.internal && !sameURL(frame.url, url.sjURL.href)) {
             frame.go(url.sjURL.href);
