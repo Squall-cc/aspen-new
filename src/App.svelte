@@ -15,7 +15,7 @@
 
 <div id="TabBar">
     {#each tabs as tab}
-        <div onclick={() => active = tab} {@attach solid(tabComponent, () => ({ tab }))}></div>
+        <div onclick={() => active = tab} {@attach solid(tabComponent, () => ({ tab, href: tab.currentURL.sjURL.href }))}></div>
     {/each}
     <button onclick={newTab}>new tab</button>
 </div>
