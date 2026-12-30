@@ -14,9 +14,11 @@
 </script>
 
 <div id="TabBar">
-    {#each tabs as tab}
-        <div onclick={() => active = tab} {@attach solid(tabComponent, () => ({ tab, href: tab.currentURL.sjURL.href }))}></div>
-    {/each}
+    <div class="tabs">
+        {#each tabs as tab}
+            <div onclick={() => active = tab} {@attach solid(tabComponent, () => ({ tab, href: tab.currentURL.sjURL.href }))}></div>
+        {/each}
+    </div>
     <button onclick={newTab}>new tab</button>
 </div>
 

@@ -23,6 +23,9 @@ importers:
       ulid:
         specifier: ^3.0.2
         version: 3.0.2
+      vanilla-tilt-svelte:
+        specifier: ^1.0.4
+        version: 1.0.4
     devDependencies:
       '@solidjs/vite-plugin':
         specifier: ^3.0.1
@@ -538,6 +541,9 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
+  vanilla-tilt-svelte@1.0.4:
+    resolution: {integrity: sha512-i/8y3f25J2uXOTRu9l7SJ7ueqJbVsF2CxGk6z48631/PlCiNbzVRKU+yvtiPONtTYTuwaPA7M9dxRVAMgjuIhQ==}
+
   vite-plugin-singlefile@2.3.4:
     resolution: {integrity: sha512-1FAhlTCL6KJDpSUudrVU+gspapvS+tmKCg70vwNaAU6tyXn3E/C6+NnwQIze06byhBRv7VggZ78K0h+J/Rsdrg==}
     engines: {node: '>18.0.0'}
@@ -986,6 +992,8 @@ snapshots:
   ulid@3.0.2: {}
 
   undici-types@8.9.0: {}
+
+  vanilla-tilt-svelte@1.0.4: {}
 
   vite-plugin-singlefile@2.3.4(vite@8.4.6(@types/node@26.6.12)):
     dependencies:

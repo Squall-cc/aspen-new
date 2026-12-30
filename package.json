@@ -25,6 +25,7 @@
     "@solidjs/web": "^2.0.6",
     "dynamo-proxy": "^0.6.0",
     "solid-js": "^2.0.6",
-    "ulid": "^3.0.2"
+    "ulid": "^3.0.2",
+    "vanilla-tilt-svelte": "^1.0.4"
   }
 }
