@@ -24,5 +24,15 @@
 <div class="Content">
     {#each tabs as tab (tab)}
         <ProxiedFrame thisTab={tab} active={tab === active} />
+    {:else}
+        <div class="empty"></div>
     {/each}
 </div>
+
+<style>
+    .empty {
+        width: 100%;
+        height: 100%;
+        background: url('./assets/bg.png') center / cover;
+    }
+</style>
