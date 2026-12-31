@@ -1,32 +1,28 @@
 <script lang="ts">
-    import { Tab } from "./scramMgt.svelte";
-    import { solid } from './solid.svelte';
-    import tabComponent from './solid/Tab';
+    import { Tab } from './scramMgt.svelte';
+    import TabBar from './TabBar.svelte';
     import ProxiedFrame from './ProxiedFrame.svelte';
 
     let tabs: Tab[] = $state([]);
     let active: Tab | undefined = $state();
 
     function newTab() {
-        tabs.push(new Tab());
-        active = tabs[tabs.length - 1];
+        const tab = new Tab();
+        tabs.push(tab);
+        active = tab;
+    }
+
+    function closeTab(tab: Tab) {
+        const i = tabs.indexOf(tab);
+        tabs.splice(i, 1);
+        if (active === tab) active = tabs[i] ?? tabs[i - 1];
     }
 </script>
 
-<div id="TabBar">
-    <div class="tabs">
-        {#each tabs as tab}
-            <div onclick={() => active = tab} {@attach solid(tabComponent, () => ({ tab, href: tab.currentURL.sjURL.href }))}></div>
-        {/each}
-    </div>
-    <button onclick={newTab}>new tab</button>
-</div>
+<TabBar {tabs} {active} onselect={(tab: Tab | undefined) => active = tab} onx={closeTab} onnew={newTab} />
 
 <div class="Content">
-    {#each tabs as tab}
-        <ProxiedFrame
-                thisTab={tab}
-                active={tab === active}
-        />
+    {#each tabs as tab (tab)}
+        <ProxiedFrame thisTab={tab} active={tab === active} />
     {/each}
 </div>

@@ -21,10 +21,6 @@
 </div>
 
 <style>
-    /*hi i cant do css very well
-     also idk im  bbeing rushed
-     copy and pastedc from claude translated from old aspen-svelte unocss poop
-     */
     .frame {
         grid-area: 1 / 1;
         visibility: hidden;
