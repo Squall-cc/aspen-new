@@ -30,8 +30,7 @@
                                 <House />
                             {:else}
 	<!-- <p>{count} is between 0 and 10</p> !-->
-                                <img src="https://icons.duckduckgo.com/ip3/{tab.currentURL.sjURL.url}.ico" width="32" height="32" /> <!-- uhh idk how 2 do alt with site title so im fucked ig !-->
-                            {/if}
+<img src="https://icons.duckduckgo.com/ip3/{tab.currentURL.sjURL.hostname}.ico" width="24" height="24" alt="" /> <!-- if i have to fucking debug scrammgt naming conventions and wrapping one more time holy shit-->                            {/if}
                         </span>
                         <span class="label">{label(tab)}</span>
                     </button>
