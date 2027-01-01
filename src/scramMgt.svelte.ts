@@ -113,6 +113,7 @@ class Tab {
 
     navigate(url: ScramURL) {
         this.currentURL = url;
+        alert("this is using merc wisp for testing so pls dont do overuse")
         this.history.add(new TabHistoryItem(url));
     }
 
