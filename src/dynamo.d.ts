@@ -1,3 +1,8 @@
+declare module 'virtual:dynamo-runtime' {
+    export const conduitWorkerSource: string;
+    export const epoxySource: string;
+}
+
 declare module 'dynamo-proxy/host' {
     export interface DynamoFrame {
         element: HTMLIFrameElement;

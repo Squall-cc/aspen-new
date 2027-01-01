@@ -1,7 +1,45 @@
 import { Dynamo, type DynamoFrame } from "dynamo-proxy/host";
+import { conduitWorkerSource, epoxySource } from "virtual:dynamo-runtime";
 import { wispUrl } from "./constants";
 
-const dy = new Dynamo({ conduit: { wisp: wispUrl.replace(/^http/, "ws") } });
+// START CLAUDE SINGLEFILE SLOP
+
+const blobUrl = (source: string) =>
+    URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+
+
+const conduitWorkerUrl = blobUrl(conduitWorkerSource);
+const epoxyUrl = blobUrl(epoxySource);
+
+if (typeof window !== 'undefined' && 'SharedWorker' in window) {
+    const NativeSharedWorker = window.SharedWorker;
+    const isConduitWorker = (url: unknown) => {
+        try {
+            return new URL(String(url), location.href).pathname.endsWith('/conduit-worker.js');
+        } catch {
+            return false;
+        }
+    };
+    window.SharedWorker = new Proxy(NativeSharedWorker, {
+        construct(target, args) {
+            const [url, options] = args;
+            if (isConduitWorker(url)) args = [conduitWorkerUrl, options];
+            return Reflect.construct(target, args);
+        },
+    });
+}
+
+(Dynamo as unknown as { reachable: () => Promise<boolean> }).reachable = () =>
+    Promise.resolve(true);
+
+const dy = new Dynamo({
+    conduit: {
+        wisp: wispUrl.replace(/^http/, "ws"),
+        module: epoxyUrl,
+    },
+});
+
+// END CLAUDE SINGLEFILE SLOP
 
 class ScramURL {
     sjURL: URL;
