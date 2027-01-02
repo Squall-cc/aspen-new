@@ -12,10 +12,10 @@ import { fileURLToPath } from 'node:url';
 
 // dynamo-proxy: sw.js has to stay a real file (service workers can't be inlined),
 // but client.js, conduit-worker.js and epoxy.js are embedded so the build is
-// just index.html + dynamo/sw.js.
+// just index.svg + sw.js, both at the dist root.
 const resolve = (spec: string) => fileURLToPath(import.meta.resolve(spec));
 const dist = join(resolve('dynamo-proxy'), '..', '..', 'dist'); // "." resolves to server/index.js
-const BASE = '/dynamo/';
+const BASE = '/';
 const SW_FILE = join(dist, 'sw.js');
 const CLIENT_FILE = join(dist, 'client.js');
 const WORKER_FILE = join(dist, 'conduit-worker.js');
@@ -31,7 +31,7 @@ const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
 
 /**
  * The built sw.js expects client.js and conduit-worker.js to be fetchable from
- * /dynamo/. Prepend a tiny shim that serves them from the strings embedded here,
+ * its own directory. Prepend a tiny shim that serves them from the strings embedded here,
  * both to controlled pages (fetch events) and to the worker itself (runtime()).
  */
 function buildSw(): string {
@@ -95,7 +95,7 @@ const __DY_WORKER_SOURCE = ${JSON.stringify(worker)};
   return shim + sw;
 }
 
-/** serves the dynamo files in dev, embeds them into index.html + sw.js in the build */
+/** serves the dynamo files in dev, embeds them into index.svg + sw.js in the build */
 export function dynamoAssets(): Plugin {
   return {
     name: 'dynamo-assets',

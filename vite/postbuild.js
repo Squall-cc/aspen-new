@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, statSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 const buildDir = 'dist';
@@ -151,9 +151,12 @@ function walk(dir) {
 `;
 
             writeFileSync(svgPath, svg);
+            // the build output is index.svg + sw.js only; the .html is an
+            // intermediate, so drop it
+            unlinkSync(path);
         }
     }
 }
 
 walk(buildDir);
-console.log('built .svg and kept original .html');
+console.log('built .svg (html removed)');

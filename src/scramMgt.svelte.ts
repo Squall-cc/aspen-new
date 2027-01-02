@@ -33,6 +33,7 @@ if (typeof window !== 'undefined' && 'SharedWorker' in window) {
     Promise.resolve(true);
 
 const dy = new Dynamo({
+    base: "/",
     conduit: {
         wisp: wispUrl.replace(/^http/, "ws"),
         module: epoxyUrl,
