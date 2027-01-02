@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node vite/postbuild.js",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
@@ -14,7 +14,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.12",
-    "svelte": "^5.63.1",
+    "svelte": "^5.64.0",
     "svelte-check": "^4.8.2",
     "typescript": "~6.0.3",
     "vite": "^8.4.6",
@@ -22,10 +22,10 @@
     "vite-plugin-singlefile": "^2.3.4"
   },
   "dependencies": {
-    "@lucide/svelte": "^1.96.0",
+    "@lucide/svelte": "^1.98.0",
     "@mercuryworkshop/epoxy-tls": "2.1.20-1",
     "@solidjs/web": "^2.0.6",
-    "dynamo-proxy": "^0.6.0",
+    "dynamo-proxy": "latest",
     "solid-js": "^2.0.6",
     "ulid": "^3.0.2",
     "vanilla-tilt-svelte": "^1.0.4"
