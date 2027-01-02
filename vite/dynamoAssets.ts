@@ -1,4 +1,4 @@
-import type { Plugin } from 'vite';
+import { minify, type Plugin } from 'vite';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -104,10 +104,17 @@ export function dynamoAssets(): Plugin {
     resolveId(id) {
       if (id === VIRTUAL_ID) return RESOLVED_VIRTUAL_ID;
     },
-    load(id) {
+    async load(id) {
       if (id !== RESOLVED_VIRTUAL_ID) return;
       const worker = readFileSync(WORKER_FILE, 'utf8');
-      const epoxy = readFileSync(EPOXY_FILE, 'utf8');
+      const rawEpoxy = readFileSync(EPOXY_FILE, 'utf8');
+      let epoxy = rawEpoxy;
+      try {
+        const result = await minify('epoxy.js', rawEpoxy);
+        if (result.code && !result.errors?.length) epoxy = result.code;
+      } catch {
+        // fall back to the unminified embedded source
+      }
       return `export const conduitWorkerSource = ${JSON.stringify(worker)};\nexport const epoxySource = ${JSON.stringify(epoxy)};\n`;
     },
     configureServer(server) {
