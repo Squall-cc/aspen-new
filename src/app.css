@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap');
 
+:root {
+  --bg-image: url('./assets/bg.png');
+}
+
 
 /* googoogaga is making ts foss so yk
   this is uhh either pasted from google search assist
@@ -52,6 +56,7 @@ button, input, select, textarea {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   overflow: hidden;
+  background: var(--bg-image) center / cover;
 }
 
 .Content > .frame {

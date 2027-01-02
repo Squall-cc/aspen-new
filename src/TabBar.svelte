@@ -1,7 +1,7 @@
 <script lang="ts">
     import X from '@lucide/svelte/icons/x';
     import Plus from '@lucide/svelte/icons/plus';
-    import { House } from '@lucide/svelte';
+    import House from '@lucide/svelte/icons/house';
 
     let { tabs, active, onselect, onx, onnew } = $props();
     // i should add el ts-eventbus
@@ -23,7 +23,8 @@
                 <!--
                 svelte-ignore class_directive_deprecated -->
                 <div class="r" class:on={tab === active}>
-                    <button class="pick" onclick={() => onselect(tab)}>
+                    <button class="pick" onclick={() => {onselect(tab); //alert("thered be a cool sliding anim rn but im dumb and it broke during testing")
+                    }}>
                         <span class="iconickestrel">
                             {#if tab.currentURL.internal// holy shit it took forever to find this cuz of all the bs wrapping in scrammgt
                             }

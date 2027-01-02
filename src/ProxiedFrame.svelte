@@ -1,12 +1,12 @@
 <script lang="ts">
     import { mountFrame } from "./scramMgt.svelte";
     import svelteTilt from 'vanilla-tilt-svelte';
-    let { thisTab, active } = $props();
+    let { thisTab, active, offset } = $props();
     let text = $state('');
 </script>
 
 <!-- svelte-ignore class_directive_deprecated -->
-<div class="frame" class:active {@attach (el) => mountFrame(el, thisTab)}>
+<div class="frame" class:active style:--offset={offset} {@attach (el) => mountFrame(el, thisTab)}>
     {#if thisTab.currentURL.internal}
         <div class="parent">
             <div class="card" use:svelteTilt={{ max: 15, perspective: 1000, scale: 1.03, speed: 400, glare: true, "max-glare": 0.3 }}>
@@ -23,8 +23,27 @@
 <style>
     .frame {
         grid-area: 1 / 1;
+        min-height: 0;
+        overflow: hidden;
         visibility: hidden;
-        &.active { visibility: visible; }
+
+        /* i stole ts from sum website but it looks cool
+            if you wanna change it uhh good luck
+            maybe u could stack a fade on it
+            but imo thats just too much and even tho
+            im not doing like no rounding minimal animation anymore
+            i still dont want to go that far
+        */
+        transform: translateY(calc(var(--offset) * 100%));
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.35s;
+
+        &.active {
+            visibility: visible;
+
+            @starting-style {
+                transform: translateY(100%);
+            }
+        }
     }
     .frame :global(iframe) {
         width: 100%;
@@ -37,7 +56,6 @@
         display: grid;
         place-items: center;
         height: 100%;
-        background: url('./assets/bg.png') center / cover;
     }
 
     .card {
